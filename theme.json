@@ -1,0 +1,15 @@
+{
+  "version": 3,
+  "settings": {
+    "layout": { "contentSize": "672px", "wideSize": "1024px" },
+    "color": {
+      "palette": [
+        { "slug": "accent", "name": "Accent", "color": "#a3361c" },
+        { "slug": "ink", "name": "Text", "color": "#1f1d1a" },
+        { "slug": "muted", "name": "Muted text", "color": "#625d55" },
+        { "slug": "paper", "name": "Paper", "color": "#faf8f4" },
+        { "slug": "line", "name": "Line", "color": "#e7e2d9" }
+      ]
+    }
+  }
+}

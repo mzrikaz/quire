@@ -1,0 +1,23 @@
+{# Posts with "Load more". Each page's cards sit in frame quire-more-<page>; the button loads the next page's
+   frame in place (Turbo), or opens that page without JS. Frames are display:contents so cards stay in one grid.
+   Expects posts, pagination; lead = show the first post large. #}
+{% import "parts/icons.html" as icons %}
+{% set rows = options.list_layout == "list" %}
+{% set cur = pagination.current if pagination and pagination.current else 1 %}
+{% set show_lead = lead and cur == 1 and posts %}
+{% if show_lead %}{% set p = posts[0] %}{% include "parts/featured.html" %}{% endif %}
+<div class="{% if rows %}q-list-rows{% else %}q-list-grid{% endif %}">
+  <turbo-frame id="quire-more-{{ cur }}" target="_top" class="q-frame-contents">
+    {% for p in (posts[1:] if show_lead else posts) %}{% include "parts/card.html" %}{% endfor %}
+    {% if pagination and pagination.next %}
+    <turbo-frame id="quire-more-{{ cur + 1 }}" target="_top" class="q-frame-contents">
+      <div class="q-more">
+        <a href="{{ pagination.next }}" data-turbo-frame="quire-more-{{ cur + 1 }}" class="q-btn q-btn-secondary">{{ __("Load more") }} {{ icons.icon("arrow-right", 18, "rtl:-scale-x-100") }}</a>
+      </div>
+    </turbo-frame>
+    {% endif %}
+  </turbo-frame>
+</div>
+{% if pagination and pagination.prev %}
+<p class="mt-12"><a href="{{ pagination.prev }}" class="q-btn q-btn-ghost">{{ icons.icon("arrow-left", 18, "rtl:-scale-x-100") }} {{ __("Newer posts") }}</a></p>
+{% endif %}

@@ -1,0 +1,28 @@
+{# Sidebar: the site's widgets when set, else core lists. Shown when the "Sidebar" option is on. #}
+<aside class="q-sidebar text-[0.9375rem]" aria-label="{{ __("Sidebar") }}">
+  {% if sidebar_html %}{{ sidebar_html|safe }}{% else %}
+  <section>
+    <form role="search" method="get" action="{{ site.home }}" data-turbo="true" class="flex gap-2">
+      <label for="q-side-s" class="sr-only">{{ __("Search") }}</label>
+      <input id="q-side-s" type="search" name="s" value="{{ search_query }}" class="q-input" placeholder="{{ __("Search") }}">
+      <button type="submit" class="q-btn q-btn-secondary">{{ __("Search") }}</button>
+    </form>
+  </section>
+  {% if sidebar and sidebar.recent_posts %}
+  <section><h2>{{ __("Recent posts") }}</h2><ul>
+    {% for r in sidebar.recent_posts %}<li><a href="{{ r.url }}">{{ r.title|safe }}</a></li>{% endfor %}
+  </ul></section>
+  {% endif %}
+  {% if sidebar and sidebar.categories %}
+  <section><h2>{{ __("Categories") }}</h2><ul>
+    {% for c in sidebar.categories %}<li class="flex justify-between gap-4"><a href="{{ c.url }}">{{ c.name }}</a> <span class="text-muted">{{ c.count }}</span></li>{% endfor %}
+  </ul></section>
+  {% endif %}
+  {% if sidebar and sidebar.archives %}
+  <section><h2>{{ __("Archives") }}</h2><ul>
+    {% for a in sidebar.archives %}<li><a href="{{ a.url }}">{{ a.label }}</a></li>{% endfor %}
+  </ul></section>
+  {% endif %}
+  {% if sidebar and sidebar.extra %}{{ sidebar.extra|safe }}{% endif %}
+  {% endif %}
+</aside>

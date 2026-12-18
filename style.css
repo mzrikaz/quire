@@ -1,0 +1,14 @@
+/*
+Theme Name: Quire
+Description: A calm editorial theme for blogs and magazines with instant, app-like page changes powered by Hotwired Turbo.
+Version: 1.0.0
+Author: Witsberry Ltd
+Author URI: https://witsberry.com
+License: MIT
+Text Domain: quire
+Tags: blog, news, editorial, one-column, two-columns, right-sidebar, dark-mode, accessibility-ready, translation-ready, rtl-language-support
+Content Width: 672
+Wide Width: 1024
+Tailwind: tailwind.css
+*/
+/* Styles live in tailwind.css (tokens) and assets/css/components.css; assets/build.css is compiled from them. */

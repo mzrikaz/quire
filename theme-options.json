@@ -1,0 +1,45 @@
+{
+  "sections": [
+    {
+      "id": "colours",
+      "title": "Colours",
+      "description": "The logo is set in Settings › General › Site Logo.",
+      "fields": [
+        { "id": "logo_dark", "type": "image", "label": "Logo for dark mode", "help": "Optional. A light version of your logo, shown in dark mode when your normal logo is too dark to read." },
+        { "id": "palette", "type": "select", "label": "Base colours", "default": "warm", "options": { "warm": "Warm paper", "cool": "Cool grey", "neutral": "Neutral" }, "help": "Background, text and line colours, in both light and dark mode." },
+        { "id": "accent", "type": "color", "label": "Accent colour (light mode)", "default": "#a3361c", "help": "Links, buttons and highlights. Pick a dark enough colour: white text sits on it." },
+        { "id": "accent_dark", "type": "color", "label": "Accent colour (dark mode)", "default": "#e8906f", "help": "Pick a light enough colour: dark text sits on it." },
+        { "id": "dark_toggle", "type": "toggle", "label": "Dark mode switch", "text": "Show the light/dark switch in the header", "default": true, "help": "Without it, pages still follow the visitor's system setting." }
+      ]
+    },
+    {
+      "id": "type",
+      "title": "Fonts",
+      "description": "All fonts are stored in the theme: nothing loads from other sites.",
+      "fields": [
+        { "id": "font_head", "type": "select", "label": "Headings", "default": "newsreader", "options": { "newsreader": "Newsreader (classic serif)", "fraunces": "Fraunces (soft, characterful serif)", "system": "System serif (fastest)" } },
+        { "id": "font_body", "type": "select", "label": "Body text", "default": "system", "options": { "system": "System sans-serif (fastest)", "source": "Source Sans 3", "newsreader": "Newsreader (serif, bookish)" } }
+      ]
+    },
+    {
+      "id": "layout",
+      "title": "Layout",
+      "fields": [
+        { "id": "list_layout", "type": "select", "label": "Post lists", "default": "grid", "options": { "grid": "Grid of cards", "list": "List, image beside the text" }, "help": "Home page, categories, tags, authors and search." },
+        { "id": "sidebar", "type": "toggle", "label": "Sidebar", "text": "Show a sidebar on post lists and posts", "default": false, "help": "Shows your widgets, or search, recent posts, categories and archives." },
+        { "id": "home_intro", "type": "textarea", "label": "Home page introduction", "default": "", "help": "A short line shown large above the latest posts. Leave empty to start with the newest post." },
+        { "id": "turbo", "type": "toggle", "label": "Instant page changes", "text": "Load pages without a full reload (Hotwired Turbo)", "default": true, "help": "Turn off if a plugin's pages misbehave. For best results also turn off Settings › Reading › fetch pages ahead: Turbo does that itself." }
+      ]
+    },
+    {
+      "id": "footer",
+      "title": "Footer",
+      "fields": [
+        { "id": "footer_text", "type": "textarea", "label": "Text", "default": "", "help": "Shown under the site name. Empty: the site's tagline." },
+        { "id": "footer_links", "type": "repeater", "label": "Links", "item": "link", "help": "Shown after the footer menu, if one is set.", "fields": [
+          { "id": "link", "type": "link", "label": "Link" }
+        ] }
+      ]
+    }
+  ]
+}

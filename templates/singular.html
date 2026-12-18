@@ -1,0 +1,60 @@
+{% extends "parts/base.html" %}
+{% import "parts/icons.html" as icons %}
+{% block main %}
+{% set is_post = post.type == "post" %}
+{% set side = options.sidebar and is_post %}
+{# A page used as the front page is a landing page: no visible title or featured image, content starts at the top. #}
+{% set landing = is.front_page and post.type == "page" %}
+<div class="q-wrap {% if landing %}pb-12 sm:pb-16{% else %}py-12 sm:py-16{% endif %} {% if side %}grid gap-16 lg:grid-cols-[minmax(0,1fr)_17rem]{% endif %}">
+<article class="min-w-0">
+  {% if landing %}
+  {% if post.password_required or "<h1" not in post.content|lower %}<h1 class="sr-only">{{ post.title|safe }}</h1>{% endif %}
+  {% else %}
+  <header class="{% if side %}max-w-[42rem]{% else %}max-w-[48rem] mx-auto text-center{% endif %} mb-10">
+    {% if is_post and post.categories %}<p class="q-kicker mb-1">{% for c in post.categories %}<a href="{{ c.url }}" class="q-tap hover:text-accent">{{ c.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+    <h1 class="font-display text-display font-medium text-balance">{{ post.title|safe }}</h1>
+    {% if is_post %}
+    {% set words = post.content|striptags|split|length %}
+    {% set minutes = (words + 219) // 220 %}
+    <p class="mt-5 text-muted text-[0.9375rem]">
+      {% if post.author and post.author.name %}<a href="{{ post.author.url }}" class="hover:text-accent">{{ post.author.name }}</a> · {% endif %}<time datetime="{{ post.date_iso }}">{{ post.date }}</time>{% if not post.password_required %} · {% if minutes <= 1 %}{{ __("1 min read") }}{% else %}{{ minutes }} {{ __("min read") }}{% endif %}{% endif %}
+    </p>
+    {% endif %}
+  </header>
+  {% endif %}
+  {% if post.featured_image and not post.password_required and not landing %}
+  <figure class="mb-12 {% if not side %}max-w-[64rem] mx-auto{% endif %}">
+    <img src="{{ post.featured_image.large or post.featured_image.url }}"{% if post.featured_image.srcset %} srcset="{{ post.featured_image.srcset }}" sizes="(min-width: 1088px) 1024px, 100vw"{% endif %} alt="{{ post.featured_image.alt }}" width="{{ post.featured_image.width }}" height="{{ post.featured_image.height }}" fetchpriority="high" decoding="async" class="w-full rounded-[--radius-card]">
+  </figure>
+  {% endif %}
+  <div class="q-content entry-content{% if not side %} q-bleed{% endif %}{% if landing %} q-landing{% endif %}">
+    {% if post.password_required %}
+    <form action="{{ post.password_action }}" method="post" data-turbo="false" class="grid gap-3 max-w-sm">
+      <p>{{ __("This content is password protected. Enter the password to read it.") }}</p>
+      <label for="q-post-pw" class="font-semibold">{{ __("Password") }}</label>
+      <input id="q-post-pw" name="post_password" type="password" class="q-input" autocomplete="current-password" required>
+      <button type="submit" class="q-btn q-btn-primary justify-self-start">{{ __("Enter") }}</button>
+    </form>
+    {% else %}{{ post.content|safe }}{% endif %}
+  </div>
+
+  {% if is_post %}
+  <footer class="mt-14 max-w-[42rem] {% if not side %}mx-auto{% endif %}">
+    {% if post.tags %}<ul class="flex flex-wrap gap-2 text-sm" aria-label="{{ __("Tags") }}">{% for t in post.tags %}<li><a href="{{ t.url }}" class="q-btn q-btn-secondary !min-h-11 !px-3 !font-normal rounded-full">#{{ t.name }}</a></li>{% endfor %}</ul>{% endif %}
+    {% if post_nav and (post_nav.prev or post_nav.next) %}
+    <nav class="mt-12 grid sm:grid-cols-2 gap-6 border-t border-line pt-8" aria-label="{{ __("More posts") }}">
+      <div>{% if post_nav.prev %}<p class="q-kicker">{{ __("Previous") }}</p><a href="{{ post_nav.prev.url }}" class="q-tap font-display text-xl leading-snug hover:text-accent">{{ post_nav.prev.title|safe }}</a>{% endif %}</div>
+      <div class="sm:text-end">{% if post_nav.next %}<p class="q-kicker">{{ __("Next") }}</p><a href="{{ post_nav.next.url }}" class="q-tap font-display text-xl leading-snug hover:text-accent">{{ post_nav.next.title|safe }}</a>{% endif %}</div>
+    </nav>
+    {% endif %}
+    {% if post.categories %}
+    <p class="mt-10"><a href="{{ post.categories[0].url }}" class="q-btn q-btn-secondary">{{ __("More in") }} {{ post.categories[0].name }} {{ icons.icon("arrow-right", 18, "rtl:-scale-x-100") }}</a></p>
+    {% endif %}
+  </footer>
+  {% endif %}
+
+  {% if comments %}<div class="mt-16 max-w-[42rem] {% if not side %}mx-auto{% endif %}">{% include "parts/comments.html" %}</div>{% endif %}
+</article>
+{% if side %}{% include "parts/sidebar.html" %}{% endif %}
+</div>
+{% endblock %}

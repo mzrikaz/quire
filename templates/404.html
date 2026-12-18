@@ -1,0 +1,16 @@
+{% extends "parts/base.html" %}
+{% block main %}
+<div class="q-wrap py-20 sm:py-28">
+  <div class="q-measure">
+    <p class="q-kicker mb-4">{{ __("Error 404") }}</p>
+    <h1 class="font-display text-display font-medium text-balance">{{ __("This page could not be found.") }}</h1>
+    <p class="mt-5 text-lg text-muted">{{ __("It may have moved, or the address may have a typo. Try a search instead.") }}</p>
+    <form role="search" method="get" action="{{ site.home }}" data-turbo="true" class="mt-8 flex gap-2">
+      <label for="q-404-s" class="sr-only">{{ __("Search the site") }}</label>
+      <input id="q-404-s" type="search" name="s" class="q-input">
+      <button type="submit" class="q-btn q-btn-primary">{{ __("Search") }}</button>
+    </form>
+    <p class="mt-6"><a href="{{ site.home }}" class="q-btn q-btn-secondary">{{ __("Go to the home page") }}</a></p>
+  </div>
+</div>
+{% endblock %}

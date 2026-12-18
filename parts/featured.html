@@ -1,0 +1,14 @@
+{# The lead story on the first page of the blog. Expects p. Its image is the LCP: never lazy. #}
+<article class="q-card group grid gap-6 {% if p.featured_image %}lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-center{% endif %} pb-12 mb-12 border-b border-line">
+  {% if p.featured_image %}
+  <a href="{{ p.url }}" class="q-card-media aspect-[16/10]" tabindex="-1" aria-hidden="true">
+    <img src="{{ p.featured_image.large or p.featured_image.url }}"{% if p.featured_image.srcset %} srcset="{{ p.featured_image.srcset }}" sizes="(min-width: 1152px) 680px, (min-width: 1024px) 60vw, 100vw"{% endif %} alt="" width="{{ p.featured_image.width }}" height="{{ p.featured_image.height }}" fetchpriority="high" decoding="async">
+  </a>
+  {% endif %}
+  <div class="{% if not p.featured_image %}max-w-3xl{% endif %}">
+    {% if p.categories %}<p class="q-kicker mb-1"><a href="{{ p.categories[0].url }}" class="q-tap hover:text-accent">{{ p.categories[0].name }}</a></p>{% endif %}
+    <h2 class="q-card-title font-display text-title font-medium text-balance"><a href="{{ p.url }}">{{ p.title|safe or __("(no title)") }}</a></h2>
+    {% if p.excerpt %}<div class="q-excerpt mt-4 text-lg text-muted line-clamp-4">{{ p.excerpt|safe }}</div>{% endif %}
+    <p class="mt-4 text-sm text-muted">{% if p.author and p.author.name %}{{ p.author.name }} · {% endif %}<time datetime="{{ p.date_iso }}">{{ p.date }}</time></p>
+  </div>
+</article>

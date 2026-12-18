@@ -1,0 +1,33 @@
+{%- set turbo_on = options.turbo is not defined or options.turbo -%}
+{%- set head_font = options.font_head or "newsreader" -%}
+{%- set body_font = options.font_body or "system" -%}
+<!DOCTYPE html>
+<html lang="{{ site.lang }}" dir="{{ site.dir }}" class="q-palette-{{ options.palette or "warm" }} q-head-{{ head_font }} q-body-{{ body_font }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title }}</title>
+<script src="{{ theme_url }}assets/js/quire-scheme.js"></script>
+{% if head_font == "newsreader" %}<link rel="preload" href="{{ theme_url }}assets/fonts/newsreader-normal-400-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+{% elif head_font == "fraunces" %}<link rel="preload" href="{{ theme_url }}assets/fonts/fraunces-normal-500-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+{% endif %}
+<link rel="stylesheet" href="{{ theme_css }}" data-turbo-track="reload">
+{% if turbo_on %}
+<meta name="view-transition" content="same-origin">
+<script type="module" src="{{ theme_url }}assets/js/turbo-8.0.23.js" data-turbo-track="reload"></script>
+{% endif %}
+<script type="module" src="{{ theme_url }}assets/js/quire.js" data-turbo-track="reload"></script>
+{{ wp_head|safe }}
+</head>
+<body class="{{ body_class }} min-h-dvh flex flex-col">
+<div data-turbo="false">{{ admin_bar|safe }}</div>
+{{ wp_body_open|safe }}
+<a class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:bg-surface focus:text-ink focus:px-4 focus:py-3 focus:rounded" href="#content">{{ __("Skip to content") }}</a>
+{% include "parts/header.html" %}
+<main id="content" class="flex-1" tabindex="-1">
+{% block main %}{% endblock %}
+</main>
+{% include "parts/footer.html" %}
+{{ wp_footer|safe }}
+</body>
+</html>

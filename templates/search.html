@@ -1,0 +1,27 @@
+{% extends "parts/base.html" %}
+{% block main %}
+{# The form updates only frame quire-results (Turbo); without JS it is a normal search. Links inside leave the frame (target=_top). #}
+<div class="q-wrap py-12 sm:py-16">
+  <header class="q-measure mb-10">
+    <h1 class="font-display text-display font-medium">{{ __("Search") }}</h1>
+    <form role="search" method="get" action="{{ site.home }}" data-turbo="true" data-turbo-frame="quire-results" data-turbo-action="replace" class="mt-6 flex gap-2">
+      <label for="q-search" class="sr-only">{{ __("Search the site") }}</label>
+      <input id="q-search" type="search" name="s" value="{{ search_query }}" class="q-input" data-quire-live-search autocomplete="off" aria-describedby="q-search-status"{% if not search_query %} autofocus{% endif %}>
+      <button type="submit" class="q-btn q-btn-primary">{{ __("Search") }}</button>
+    </form>
+    <p id="q-search-status" class="mt-3 text-muted" aria-live="polite">{% if search_query %}{{ found }} {% if found == 1 %}{{ __("result") }}{% else %}{{ __("results") }}{% endif %}{% endif %}</p>
+  </header>
+  <turbo-frame id="quire-results" target="_top">
+    <span hidden data-quire-search-status>{% if search_query %}{{ found }} {% if found == 1 %}{{ __("result") }}{% else %}{{ __("results") }}{% endif %}{% endif %}</span>
+    {% if posts and search_query %}
+      {% set lead = false %}
+      {% include "parts/post-list.html" %}
+    {% elif search_query %}
+      <div class="q-measure">
+        <p class="font-display text-2xl">{{ __("No matches.") }}</p>
+        <p class="mt-3 text-muted">{{ __("Check the spelling, or try fewer or more general words.") }}</p>
+      </div>
+    {% endif %}
+  </turbo-frame>
+</div>
+{% endblock %}

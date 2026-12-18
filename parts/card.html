@@ -1,0 +1,14 @@
+{# One post in a list. Expects p; `rows` = list layout (image beside text). #}
+<article class="q-card group {% if rows %}grid gap-x-6 gap-y-3 sm:grid-cols-[minmax(0,1fr)_12rem] items-start{% else %}flex flex-col{% endif %}">
+  {% if p.featured_image %}
+  <a href="{{ p.url }}" class="q-card-media {% if rows %}sm:order-last{% endif %}" tabindex="-1" aria-hidden="true">
+    <img src="{{ p.featured_image.medium_large or p.featured_image.large or p.featured_image.url }}"{% if p.featured_image.srcset %} srcset="{{ p.featured_image.srcset }}" sizes="{% if rows %}(min-width: 640px) 192px, 100vw{% else %}(min-width: 1152px) 360px, (min-width: 640px) 50vw, 100vw{% endif %}"{% endif %} alt="" width="{{ p.featured_image.width }}" height="{{ p.featured_image.height }}" loading="lazy" decoding="async">
+  </a>
+  {% endif %}
+  <div class="{% if not rows %}pt-4{% endif %}">
+    {% if p.categories %}<p class="q-kicker"><a href="{{ p.categories[0].url }}" class="q-tap hover:text-accent">{{ p.categories[0].name }}</a></p>{% endif %}
+    <h2 class="q-card-title font-display text-2xl leading-snug font-medium text-pretty"><a href="{{ p.url }}">{{ p.title|safe or __("(no title)") }}</a></h2>
+    {% if p.excerpt %}<div class="q-excerpt mt-2 text-muted line-clamp-3">{{ p.excerpt|safe }}</div>{% endif %}
+    <p class="mt-3 text-sm text-muted">{% if p.author and p.author.name %}{{ p.author.name }} · {% endif %}<time datetime="{{ p.date_iso }}">{{ p.date }}</time></p>
+  </div>
+</article>

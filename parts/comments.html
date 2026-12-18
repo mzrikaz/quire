@@ -1,0 +1,53 @@
+{# Comments. The form posts with a full page load (data-turbo="false"): the core answers with a redirect and its own error pages. #}
+<section id="comments" class="q-comments border-t border-line pt-10">
+  {% if comments.count %}
+  <h2 class="font-display text-2xl font-medium">{% if comments.count == 1 %}{{ __("1 comment") }}{% else %}{{ comments.count }} {{ __("comments") }}{% endif %}</h2>
+  <ol class="mt-8 grid gap-8">
+    {% for c in comments.list %}
+    <li id="comment-{{ c.id }}" class="q-comment" style="margin-inline-start: {{ c.depth * 1.5 }}rem">
+      <article>
+        <header class="flex items-center gap-3 text-[0.9375rem]">
+          {{ c.avatar|safe }}
+          <div>
+            <p class="font-semibold">{% if c.author_url %}<a href="{{ c.author_url }}" rel="ugc external nofollow" class="hover:text-accent">{{ c.author }}</a>{% else %}{{ c.author }}{% endif %}</p>
+            <a href="#comment-{{ c.id }}" class="text-muted text-sm hover:text-accent"><time datetime="{{ c.date_iso }}">{{ c.date }}</time></a>
+          </div>
+        </header>
+        {% if c.pending %}<p class="mt-2 text-sm text-warning">{{ __("Your comment is awaiting moderation.") }}</p>{% endif %}
+        <div class="q-content mt-3 !text-base">{{ c.content|safe }}</div>
+        {% if comments.open and c.depth < comments.max_depth - 1 %}<p class="mt-2"><a href="?replytocom={{ c.id }}#respond" class="q-btn q-btn-ghost !px-2 text-sm" data-turbo-action="advance">{{ __("Reply") }}<span class="sr-only"> {{ __("to") }} {{ c.author }}</span></a></p>{% endif %}
+      </article>
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+
+  {% if comments.open %}
+  <div id="respond" class="{% if comments.count %}mt-14{% endif %}">
+    <h2 class="font-display text-2xl font-medium">{% if comments.reply_to %}{{ __("Reply to") }} {{ comments.reply_to }}{% else %}{{ __("Leave a comment") }}{% endif %}</h2>
+    {% if comments.reply_to %}<p class="mt-2"><a href="{{ post.url }}#respond" class="text-accent underline underline-offset-2">{{ __("Cancel reply") }}</a></p>{% endif %}
+    {% if comments.must_log_in %}
+      <p class="mt-4">{{ __("You need to be signed in to comment.") }} <a href="{{ comments.login_url }}" data-turbo="false" class="text-accent underline underline-offset-2">{{ __("Sign in") }}</a></p>
+    {% else %}
+    <form action="{{ comments.action }}" method="post" class="comment-form mt-6" data-turbo="false">
+      {% if comments.user_name %}
+        <p class="text-muted">{{ __("Signed in as") }} {{ comments.user_name }}. <a href="{{ comments.logout_url }}" data-turbo="false" class="text-accent underline underline-offset-2">{{ __("Sign out") }}</a></p>
+      {% else %}
+        <p class="text-muted text-[0.9375rem]">{{ __("Your email address will not be published.") }}{% if comments.require_name_email %} {{ __("Name and email are required.") }}{% endif %}</p>
+        <div class="grid gap-4 sm:grid-cols-2 mt-4">
+          <p class="!mt-0"><label for="author">{{ __("Name") }}{% if comments.require_name_email %} <span class="font-normal text-muted">({{ __("required") }})</span>{% endif %}</label><input id="author" name="author" type="text" maxlength="245" autocomplete="name"{% if comments.require_name_email %} required{% endif %}></p>
+          <p class="!mt-0"><label for="email">{{ __("Email") }}{% if comments.require_name_email %} <span class="font-normal text-muted">({{ __("required") }})</span>{% endif %}</label><input id="email" name="email" type="email" maxlength="100" autocomplete="email"{% if comments.require_name_email %} required{% endif %}></p>
+        </div>
+        <p><label for="url">{{ __("Website") }}</label><input id="url" name="url" type="url" maxlength="200" autocomplete="url"></p>
+      {% endif %}
+      {{ comments.form_extra|safe }}
+      <p><label for="comment">{{ __("Comment") }} <span class="font-normal text-muted">({{ __("required") }})</span></label><textarea id="comment" name="comment" rows="6" maxlength="65525" required></textarea></p>
+      <p><button type="submit" class="q-btn q-btn-primary">{{ __("Post comment") }}</button>
+        <input type="hidden" name="comment_post_ID" value="{{ post.id }}"><input type="hidden" name="comment_parent" id="comment_parent" value="{{ comments.reply_to_id }}"></p>
+    </form>
+    {% endif %}
+  </div>
+  {% elif comments.count %}
+  <p class="mt-8 text-muted">{{ __("Comments are closed.") }}</p>
+  {% endif %}
+</section>
