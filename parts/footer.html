@@ -10,7 +10,7 @@
     <nav aria-label="{{ __("Footer") }}">
       <ul class="flex flex-wrap sm:flex-col gap-x-6 sm:items-end">
         {% for item in links %}<li><a href="{{ item.url }}" class="inline-flex items-center min-h-11 hover:text-accent">{{ item.title }}</a></li>{% endfor %}
-        {% for l in options.footer_links or [] %}{% if l.link and l.link.url and not l.link.broken and (l.link.url[:7]|lower == "http://" or l.link.url[:8]|lower == "https://" or (l.link.url[:1] == "/" and l.link.url[1:2] not in ["/", "\\"])) %}<li><a href="{{ l.link.url }}" class="inline-flex items-center min-h-11 hover:text-accent"{% if l.link.new_tab %} target="_blank" rel="noopener"{% endif %}>{{ l.link.text }}</a></li>{% endif %}{% endfor %}
+        {% for l in options.footer_links or [] %}{% if l.link and l.link.url and not l.link.broken and "\t" not in l.link.url and "\n" not in l.link.url and "\r" not in l.link.url and (l.link.url[:7]|lower == "http://" or l.link.url[:8]|lower == "https://" or (l.link.url[:1] == "/" and l.link.url[1:2] not in ["/", "\\"])) %}<li><a href="{{ l.link.url }}" class="inline-flex items-center min-h-11 hover:text-accent"{% if l.link.new_tab %} target="_blank" rel="noopener"{% endif %}>{{ l.link.text }}</a></li>{% endif %}{% endfor %}
       </ul>
     </nav>
     {% endif %}

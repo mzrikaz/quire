@@ -19,7 +19,7 @@
 - Fonts in `assets/fonts/` (OFL, from Google Fonts via add_font); @font-face in tailwind.css.
 
 ## Turbo
-- Drive on when option `turbo` is on (default). Forms are opt-in: quire.js marks every submitted form without a `[data-turbo="true"]` ancestor `data-turbo="false"` (capture-phase submit), so plugin checkouts and contact forms post normally. Quire's search forms carry `data-turbo="true"`. Comments and password forms also have `data-turbo="false"` in markup.
+- Drive on when option `turbo` is on (default). Forms are opt-in: quire.js marks every submitted form without `data-turbo="true"` on the form itself `data-turbo="false"` (capture-phase submit), so plugin checkouts and contact forms post normally. Quire's search forms carry `data-turbo="true"`. Comments and password forms also have `data-turbo="false"` in markup.
 - Landing page: a page shown as the front page gets no visible title or featured image (sr-only h1 only when the content has no h1), content class `q-landing`. Full-width blocks break out to the screen edges via `.q-bleed > .alignfull` (not beside a sidebar); html/body `overflow-x: clip` hides the scrollbar overflow.
 - Load more: page N's cards sit in `<turbo-frame id="quire-more-N" target="_top" class="q-frame-contents">`; the button is a link inside frame N+1 with `data-turbo-frame`. Frames are `display: contents` so cards stay in the grid. Without JS it is a plain link to page N+1.
 - Search: form targets frame `quire-results` (`data-turbo-action="replace"`), live submit 350ms after typing.
@@ -39,4 +39,6 @@
 Reusable, MIT, Witsberry Ltd. No site-specific copy, IDs or addresses. Tailwind v4 compiled ahead of time.
 
 ## Changelog
+- 1.0.1: SEO README (RustPress theme title, badges, requirements), CHANGELOG.md, Theme URI, Requires RustPress 0.1.36, footer link guard rejects tab/CR/LF.
 - 1.0.0: first release.
+- Owner-facing history lives in CHANGELOG.md (used for release notes).
